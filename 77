@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Профессиональные фотографии - качественные фотоуслуги для частных лиц и компаний">
+    <title>Профессиональные фотографии</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 10px;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        nav ul li:nth-child(1) { animation-delay: 0.1s; }
+        nav ul li:nth-child(2) { animation-delay: 0.15s; }
+        nav ul li:nth-child(3) { animation-delay: 0.2s; }
+        nav ul li:nth-child(4) { animation-delay: 0.25s; }
+        nav ul li:nth-child(5) { animation-delay: 0.3s; }
+        nav ul li:nth-child(6) { animation-delay: 0.35s; }
+        nav ul li:nth-child(7) { animation-delay: 0.4s; }
+        nav ul li:nth-child(8) { animation-delay: 0.45s; }
+        nav ul li:nth-child(9) { animation-delay: 0.5s; }
+        nav ul li:nth-child(10) { animation-delay: 0.55s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: block;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            animation: pulse 0.5s ease;
+        }
+        
+        @keyframes pulse {
+            0% { transform: translateY(-2px) scale(1); }
+            50% { transform: translateY(-2px) scale(1.05); }
+            100% { transform: translateY(-2px) scale(1); }
+        }
+        
+        nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            animation: activePulse 2s infinite;
+        }
+        
+        @keyframes activePulse {
+            0% { box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+            50% { box-shadow: 0 4px 15px rgba(255,255,255,0.3); }
+            100% { box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(106, 17, 203, 0.3), rgba(37, 117, 252, 0.3));
+            animation: gradientShift 10s ease infinite;
+            z-index: 0;
+        }
+        
+        @keyframes gradientShift {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.5; }
+            100% { opacity: 0.3; }
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInScale 1s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        .page {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: #2c3e50;
+            position: relative;
+            animation: titleSlideIn 0.8s ease-out;
+        }
+        
+        @keyframes titleSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            margin: 10px auto 0;
+            border-radius: 2px;
+            animation: lineExtend 0.8s ease-out 0.5s both;
+        }
+        
+        @keyframes lineExtend {
+            from {
+                width: 0;
+                opacity: 0;
+            }
+            to {
+                width: 80px;
+                opacity: 1;
+            }
+        }
+        
+        .breadcrumb {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .breadcrumb a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            background-color: #ecf0f1;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            animation: cardAppear 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+        
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            animation: cardHover 0.3s ease;
+        }
+        
+        @keyframes cardHover {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.03); }
+            100% { transform: translateY(-5px) scale(1.02); }
+        }
+        
+        .gallery-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 100%);
+            z-index: 1;
+        }
+        
+        .price-list {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+            animation: slideUpFade 0.7s ease-out;
+        }
+        
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #ecf0f1;
+            transition: background-color 0.2s;
+            animation: priceItemAppear 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .price-item:nth-child(1) { animation-delay: 0.1s; }
+        .price-item:nth-child(2) { animation-delay: 0.15s; }
+        .price-item:nth-child(3) { animation-delay: 0.2s; }
+        .price-item:nth-child(4) { animation-delay: 0.25s; }
+        .price-item:nth-child(5) { animation-delay: 0.3s; }
+        .price-item:nth-child(6) { animation-delay: 0.35s; }
+        .price-item:nth-child(7) { animation-delay: 0.4s; }
+        .price-item:nth-child(8) { animation-delay: 0.45s; }
+        
+        @keyframes priceItemAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .price-item:hover {
+            background-color: #f8f9fa;
+            transform: translateX(5px);
+            transition: all 0.3s ease;
+        }
+        
+        .price-item:last-child {
+            border-bottom: none;
+        }
+        
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .video-item {
+            background-color: #ecf0f1;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            animation: videoAppear 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .video-item:nth-child(1) { animation-delay: 0.1s; }
+        .video-item:nth-child(2) { animation-delay: 0.2s; }
+        .video-item:nth-child(3) { animation-delay: 0.3s; }
+        .video-item:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes videoAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+        
+        .video-item:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .login-form, .contact-form, .booking-form {
+            max-width: 450px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            animation: formSlideIn 0.7s ease-out;
+        }
+        
+        @keyframes formSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            animation: formGroupAppear 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        
+        @keyframes formGroupAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-group.error input, .form-group.error select, .form-group.error textarea {
+            border-color: #e74c3c;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+            animation: errorAppear 0.3s ease;
+        }
+        
+        @keyframes errorAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-group.error .error-message {
+            display: block;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+            animation: contactInfoAppear 0.7s ease-out;
+        }
+        
+        @keyframes contactInfoAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .contact-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            animation: contactItemAppear 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .contact-item:nth-child(1) { animation-delay: 0.1s; }
+        .contact-item:nth-child(2) { animation-delay: 0.2s; }
+        .contact-item:nth-child(3) { animation-delay: 0.3s; }
+        .contact-item:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes contactItemAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            animation: footerAppear 0.8s ease-out;
+        }
+        
+        @keyframes footerAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            animation: btnPulse 0.5s ease;
+        }
+        
+        @keyframes btnPulse {
+            0% { transform: translateY(-3px) scale(1); }
+            50% { transform: translateY(-3px) scale(1.05); }
+            100% { transform: translateY(-3px) scale(1); }
+        }
+        
+        .btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn:disabled::before {
+            display: none;
+        }
+        
+        .about-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            line-height: 1.7;
+            animation: aboutContentAppear 0.8s ease-out;
+        }
+        
+        @keyframes aboutContentAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+            animation: paragraphAppear 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .about-content p:nth-child(1) { animation-delay: 0.1s; }
+        .about-content p:nth-child(2) { animation-delay: 0.2s; }
+        .about-content p:nth-child(3) { animation-delay: 0.3s; }
+        .about-content p:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes paragraphAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .page-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            animation: pageContentAppear 0.7s ease-out;
+        }
+        
+        @keyframes pageContentAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .home-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            animation: featureCardAppear 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        
+        @keyframes featureCardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            animation: featureCardHover 0.5s ease;
+        }
+        
+        @keyframes featureCardHover {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-12px) scale(1.03); }
+            100% { transform: translateY(-10px) scale(1.02); }
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .company-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            animation: companyCardAppear 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .company-card:nth-child(1) { animation-delay: 0.1s; }
+        .company-card:nth-child(2) { animation-delay: 0.2s; }
+        .company-card:nth-child(3) { animation-delay: 0.3s; }
+        .company-card:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes companyCardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(0);
+            }
+        }
+        
+        .company-card:hover {
+            transform: translateY(-5px) rotate(1deg);
+        }
+        
+        .norms-list {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            animation: normsListAppear 0.7s ease-out;
+        }
+        
+        @keyframes normsListAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .norm-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            animation: normItemAppear 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .norm-item:nth-child(1) { animation-delay: 0.1s; }
+        .norm-item:nth-child(2) { animation-delay: 0.2s; }
+        .norm-item:nth-child(3) { animation-delay: 0.3s; }
+        .norm-item:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes normItemAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .norm-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .telekar-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            line-height: 1.7;
+            animation: telekarContentAppear 0.7s ease-out;
+        }
+        
+        @keyframes telekarContentAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            animation: successAppear 0.5s ease;
+        }
+        
+        @keyframes successAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .form-success.show {
+            display: block;
+            animation: successShow 0.5s ease;
+        }
+        
+        @keyframes successShow {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+            }
+            50% {
+                transform: translateY(5px) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .selector-group {
+            margin-bottom: 25px;
+            animation: selectorAppear 0.6s ease-out;
+        }
+        
+        @keyframes selectorAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .selector-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .selector-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background-color: white;
+        }
+        
+        .selector-group select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+        
+        /* Анимация для загрузки */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #3498db;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        /* Анимация для появления элементов при прокрутке */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        
+        .scroll-animate.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .home-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                <li><a href="#" class="nav-link" data-page="companies">Компании</a></li>
+                <li><a href="#" class="nav-link" data-page="gallery">Фотографии</a></li>
+                <li><a href="#" class="nav-link" data-page="norms">Нормы</a></li>
+                <li><a href="#" class="nav-link" data-page="telekar">Телекарные</a></li>
+                <li><a href="#" class="nav-link" data-page="prices">Цены</a></li>
+                <li><a href="#" class="nav-link" data-page="blog">Блог</a></li>
+                <li><a href="#" class="nav-link" data-page="about">О нас</a></li>
+                <li><a href="#" class="nav-link" data-page="account">Личный кабинет</a></li>
+                <li><a href="#" class="nav-link" data-page="contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <h1>Ваши воспоминания в профессиональных снимках</h1>
+        <p>Мы создаем фотографии, которые рассказывают вашу историю</p>
+    </section>
+    
+    <main class="container">
+        <div id="home" class="page active">
+            <h2 class="section-title">Добро пожаловать в мир профессиональной фотографии</h2>
+            <div class="page-content">
+                <p>Мы рады приветствовать вас на нашем сайте профессиональной фотографии. Наша команда опытных фотографов специализируется на создании качественных снимков, которые сохранят ваши самые важные моменты на всю жизнь.</p>
+                
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <h3>Портфолио</h3>
+                        <p>Ознакомьтесь с нашими лучшими работами в разделе фотографий</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Услуги и цены</h3>
+                        <p>Узнайте о наших услугах и актуальных ценах на фотосъемку</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Блог</h3>
+                        <p>Читайте полезные статьи и смотрите видео о фотографии</p>
+                    </div>
+                </div>
+                
+                <div class="home-buttons">
+                    <a href="#" class="btn nav-link" data-page="gallery">Посмотреть галерею</a>
+                    <a href="#" class="btn nav-link" data-page="prices">Узнать цены</a>
+                    <a href="#" class="btn nav-link" data-page="contacts">Связаться с нами</a>
+                </div>
+            </div>
+        </div>
+        
+        <div id="companies" class="page">
+            <h2 class="section-title">Компании</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> > Компании
+            </div>
+            <div class="page-content">
+                <p>Мы сотрудничаем с ведущими компаниями в сфере фотографии и смежных областях:</p>
+                
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <h3>Фототехника</h3>
+                        <p>Официальный дилер ведущих брендов</p>
+                    </div>
+                    <div class="company-card">
+                        <h3>Студии</h3>
+                        <p>Сеть профессиональных фотостудий</p>
+                    </div>
+                    <div class="company-card">
+                        <h3>Печать</h3>
+                        <p>Высококачественная печать фотографий</p>
+                    </div>
+                    <div class="company-card">
+                        <h3>Обучение</h3>
+                        <p>Курсы и мастер-классы по фотографии</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="gallery" class="page">
+            <h2 class="section-title">Галерея</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> > Фотографии
+            </div>
+            <h3 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">Наши работы</h3>
+            
+            <div class="selector-group">
+                <label for="category-select">Выберите категорию:</label>
+                <select id="category-select">
+                    <option value="all">Все категории</option>
+                    <option value="portrait">Портретная съемка</option>
+                    <option value="wedding">Свадебная фотография</option>
+                    <option value="family">Семейная фотосессия</option>
+                    <option value="landscape">Пейзажная фотография</option>
+                    <option value="architecture">Архитектура</option>
+                    <option value="macro">Макросъемка</option>
+                </select>
+            </div>
+            
+            <div class="gallery">
+                <div class="gallery-item" data-category="portrait">Портретная съемка</div>
+                <div class="gallery-item" data-category="wedding">Свадебная фотография</div>
+                <div class="gallery-item" data-category="family">Семейная фотосессия</div>
+                <div class="gallery-item" data-category="landscape">Пейзажная фотография</div>
+                <div class="gallery-item" data-category="architecture">Архитектура</div>
+                <div class="gallery-item" data-category="macro">Макросъемка</div>
+            </div>
+        </div>
+        
+        <div id="norms" class="page">
+            <h2 class="section-title">Нормы</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> > Нормы
+            </div>
+            <div class="norms-list">
+                <div class="norm-item">
+                    <h3>Качество изображения</h3>
+                    <p>Все фотографии предоставляются в высоком разрешении не менее 300 DPI для обеспечения качественной печати.</p>
+                </div>
+                <div class="norm-item">
+                    <h3>Сроки выполнения</h3>
+                    <p>Обработка фотографий занимает от 3 до 10 рабочих дней в зависимости от объема работы.</p>
+                </div>
+                <div class="norm-item">
+                    <h3>Форматы файлов</h3>
+                    <p>Мы предоставляем фотографии в форматах JPEG, PNG и TIFF по запросу клиента.</p>
+                </div>
+                <div class="norm-item">
+                    <h3>Авторские права</h3>
+                    <p>Фотограф сохраняет за собой авторские права на все изображения, клиент получает право на использование фотографий в личных целях.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="telekar" class="page">
+            <h2 class="section-title">Телекарные</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> > Телекарные
+            </div>
+            <div class="telekar-content">
+                <p>Наши телекарные услуги включают в себя профессиональную съемку с использованием современного оборудования и технологий.</p>
+                
+                <h3>Направления деятельности:</h3>
+                <ul style="margin: 15px 0 15px 30px;">
+                    <li>Телевизионная реклама</li>
+                    <li>Корпоративные видео</li>
+                    <li>Свадебные видеосъемки</li>
+                    <li>Документальные проекты</li>
+                    <li>Видеоблогинг и контент для социальных сетей</li>
+                </ul>
+                
+                <p>Мы используем профессиональные камеры, световое оборудование и системы стабилизации для создания качественного видеоконтента.</p>
+            </div>
+        </div>
+        
+        <div id="prices" class="page">
+            <h2 class="section-title">Цены</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> > Цены
+            </div>
+            
+            <div class="selector-group">
+                <label for="service-type">Выберите тип услуги:</label>
+                <select id="service-type">
+                    <option value="all">Все услуги</option>
+                    <option value="photo">Фотосъемка</option>
+                    <option value="video">Видеосъемка</option>
+                    <option value="editing">Обработка</option>
+                    <option value="printing">Печать</option>
+                </select>
+            </div>
+            
+            <div class="price-list">
+                <h3 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">Прайс-лист</h3>
+                <div class="price-item" data-service="photo">
+                    <span>Индивидуальная фотосессия (1 час)</span>
+                    <span>5000 руб.</span>
+                </div>
+                <div class="price-item" data-service="photo">
+                    <span>Семейная фотосессия (1.5 часа)</span>
+                    <span>8000 руб.</span>
+                </div>
+                <div class="price-item" data-service="photo">
+                    <span>Свадебная фотосъемка (8 часов)</span>
+                    <span>25000 руб.</span>
+                </div>
+                <div class="price-item" data-service="photo">
+                    <span>Портретная съемка (1 час)</span>
+                    <span>4500 руб.</span>
+                </div>
+                <div class="price-item" data-service="video">
+                    <span>Свадебная видеосъемка (8 часов)</span>
+                    <span>30000 руб.</span>
+                </div>
+                <div class="price-item" data-service="video">
+                    <span>Корпоративное видео (1 час)</span>
+                    <span>15000 руб.</span>
+                </div>
+                <div class="price-item" data-service="editing">
+                    <span>Ретушь фотографий</span>
+                    <span>1000 руб./шт</span>
+                </div>
+                <div class="price-item" data-service="printing">
+                    <span>Печать фотографий (10x15)</span>
+                    <span>50 руб./шт</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="blog" class="page">
+            <h2 class="section-title">Блог</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> > Блог
+            </div>
+            
+            <div class="selector-group">
+                <label for="blog-category">Выберите категорию:</label>
+                <select id="blog-category">
+                    <option value="all">Все категории</option>
+                    <option value="tips">Советы по фотосъемке</option>
+                    <option value="equipment">Оборудование</option>
+                    <option value="editing">Обработка фото</option>
+                    <option value="inspiration">Истории и вдохновение</option>
+                </select>
+            </div>
+            
+            <h3 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">Полезные видео о фотографии</h3>
+            <div class="videos">
+                <div class="video-item">Основы композиции</div>
+                <div class="video-item">Работа со светом</div>
+                <div class="video-item">Обработка в Photoshop</div>
+                <div class="video-item">Съемка портретов</div>
+            </div>
+        </div>
+        
+        <div id="about" class="page">
+            <h2 class="section-title">О нас</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> > О нас
+            </div>
+            <div class="about-content">
+                <p>Мы - команда профессиональных фотографов с многолетним опытом работы в различных жанрах фотографии. Наша студия была основана в 2010 году и за это время мы успели поработать с тысячами клиентов.</p>
+                
+                <p>Наша философия - создание естественных и эмоциональных фотографий, которые передают настоящие чувства и моменты. Мы не просто делаем снимки, мы создаем историю, которую вы будете переживать снова и снова, глядя на наши работы.</p>
+                
+                <p>Мы используем только профессиональное оборудование и постоянно совершенствуем свои навыки, посещая мастер-классы и фотографические выставки по всему миру.</p>
+                
+                <p>Наши фотографии публиковались в ведущих журналах о фотографии и искусстве, а также выставлялись на международных выставках.</p>
+            </div>
+        </div>
+        
+        <div id="account" class="page">
+            <h2 class="section-title">Личный кабинет</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> > Личный кабинет
+            </div>
+            
+            <div class="form-success" id="login-success">
+                Вы успешно вошли в систему!
+            </div>
+            
+            <div class="login-form">
+                <h3 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">Авторизация</h3>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login">Логин или Email</label>
+                        <input type="text" id="login" name="login" placeholder="Введите ваш логин или email" required>
+                        <div class="error-message" id="login-error">Пожалуйста, введите корректный логин или email</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" name="password" placeholder="Введите ваш пароль" required>
+                        <div class="error-message" id="password-error">Пароль должен содержать не менее 6 символов</div>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Войти</button>
+                </form>
+                <p style="text-align: center; margin-top: 20px;">Нет аккаунта? <a href="#" style="color: #3498db;" id="show-register">Зарегистрируйтесь</a></p>
+            </div>
+            
+            <div class="login-form" id="register-form" style="display: none;">
+                <h3 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">Регистрация</h3>
+                <form id="registration-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">Имя</label>
+                            <input type="text" id="first-name" name="first-name" placeholder="Введите ваше имя" required>
+                            <div class="error-message" id="first-name-error">Пожалуйста, введите ваше имя</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Фамилия</label>
+                            <input type="text" id="last-name" name="last-name" placeholder="Введите вашу фамилию" required>
+                            <div class="error-message" id="last-name-error">Пожалуйста, введите вашу фамилию</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Введите ваш email" required>
+                        <div class="error-message" id="email-error">Пожалуйста, введите корректный email</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Введите ваш телефон" required>
+                        <div class="error-message" id="phone-error">Пожалуйста, введите корректный номер телефона</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">Пароль</label>
+                        <input type="password" id="new-password" name="new-password" placeholder="Придумайте пароль" required>
+                        <div class="error-message" id="new-password-error">Пароль должен содержать не менее 6 символов</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Подтверждение пароля</label>
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="Повторите пароль" required>
+                        <div class="error-message" id="confirm-password-error">Пароли не совпадают</div>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Зарегистрироваться</button>
+                </form>
+                <p style="text-align: center; margin-top: 20px;">Уже есть аккаунт? <a href="#" style="color: #3498db;" id="show-login">Войдите</a></p>
+            </div>
+        </div>
+        
+        <div id="contacts" class="page">
+            <h2 class="section-title">Контакты</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> > Контакты
+            </div>
+            
+            <div class="form-success" id="contact-success">
+                Ваше сообщение успешно отправлено! Мы свяжемся с вами в ближайшее время.
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Номер телефона</strong>
+                    <p>+7-999-99-99</p>
+                </div>
+                <div class="contact-item">
+                    <strong>Адрес</strong>
+                    <p>ул. Ленина 19</p>
+                </div>
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <p>info@profphoto.ru</p>
+                </div>
+                <div class="contact-item">
+                    <strong>Режим работы</strong>
+                    <p>Пн-Пт: 9:00-20:00<br>Сб-Вс: 10:00-18:00</p>
+                </div>
+            </div>
+            
+            <h3 style="text-align: center; margin: 40px 0 20px; color: #2c3e50;">Свяжитесь с нами</h3>
+            
+            <div class="contact-form">
+                <form id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-name">Имя</label>
+                            <input type="text" id="contact-name" name="contact-name" placeholder="Введите ваше имя" required>
+                            <div class="error-message" id="contact-name-error">Пожалуйста, введите ваше имя</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-phone">Телефон</label>
+                            <input type="tel" id="contact-phone" name="contact-phone" placeholder="Введите ваш телефон" required>
+                            <div class="error-message" id="contact-phone-error">Пожалуйста, введите корректный номер телефона</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" name="contact-email" placeholder="Введите ваш email" required>
+                        <div class="error-message" id="contact-email-error">Пожалуйста, введите корректный email</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Тема сообщения</label>
+                        <select id="contact-subject" name="contact-subject" required>
+                            <option value="">Выберите тему</option>
+                            <option value="photo">Фотосъемка</option>
+                            <option value="video">Видеосъемка</option>
+                            <option value="editing">Обработка фото</option>
+                            <option value="printing">Печать</option>
+                            <option value="other">Другое</option>
+                        </select>
+                        <div class="error-message" id="contact-subject-error">Пожалуйста, выберите тему сообщения</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Сообщение</label>
+                        <textarea id="contact-message" name="contact-message" placeholder="Введите ваше сообщение" required></textarea>
+                        <div class="error-message" id="contact-message-error">Пожалуйста, введите ваше сообщение</div>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Отправить сообщение</button>
+                </form>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn nav-link" data-page="account">Записаться на съемку</a>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Профессиональные фотографии. Все права защищены.</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Сайт создан с любовью к фотографии</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            function animateOnScroll() {
+                const elements = document.querySelectorAll('.scroll-animate');
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('animated');
+                    }
+                });
+            }
+            
+            
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll(); // Запускаем сразу для видимых элементов
+            
+            // Навигация по страницам
+            function showPage(pageId) {
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                document.getElementById(pageId).classList.add('active');
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                
+                setTimeout(animateOnScroll, 100);
+            }
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            
+            const categorySelect = document.getElementById('category-select');
+            if (categorySelect) {
+                categorySelect.addEventListener('change', function() {
+                    const selectedCategory = this.value;
+                    const galleryItems = document.querySelectorAll('.gallery-item');
+                    
+                    galleryItems.forEach(item => {
+                        if (selectedCategory === 'all' || item.getAttribute('data-category') === selectedCategory) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            
+            const serviceTypeSelect = document.getElementById('service-type');
+            if (serviceTypeSelect) {
+                serviceTypeSelect.addEventListener('change', function() {
+                    const selectedService = this.value;
+                    const priceItems = document.querySelectorAll('.price-item');
+                    
+                    priceItems.forEach(item => {
+                        if (selectedService === 'all' || item.getAttribute('data-service') === selectedService) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            
+            const blogCategorySelect = document.getElementById('blog-category');
+            if (blogCategorySelect) {
+                blogCategorySelect.addEventListener('change', function() {
+                    
+                    console.log('Выбрана категория блога:', this.value);
+                });
+            }
+            
+            const showRegisterLink = document.getElementById('show-register');
+            const showLoginLink = document.getElementById('show-login');
+            const loginForm = document.querySelector('.login-form');
+            const registerForm = document.getElementById('register-form');
+            
+            if (showRegisterLink && showLoginLink) {
+                showRegisterLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    loginForm.style.display = 'none';
+                    registerForm.style.display = 'block';
+                });
+                
+                showLoginLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    registerForm.style.display = 'none';
+                    loginForm.style.display = 'block';
+                });
+            }
+            
+            
+            const loginFormElement = document.getElementById('login-form');
+            if (loginFormElement) {
+                loginFormElement.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const login = document.getElementById('login');
+                    const password = document.getElementById('password');
+                    let isValid = true;
+                    
+                    
+                    document.querySelectorAll('.error-message').forEach(error => {
+                        error.style.display = 'none';
+                    });
+                    document.querySelectorAll('.form-group').forEach(group => {
+                        group.classList.remove('error');
+                    });
+                    
+                    
+                    if (!login.value.trim()) {
+                        document.getElementById('login-error').style.display = 'block';
+                        login.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    // Валидация пароля
+                    if (password.value.length < 6) {
+                        document.getElementById('password-error').style.display = 'block';
+                        password.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    if (isValid) {
+                        
+                        document.getElementById('login-success').classList.add('show');
+                        setTimeout(() => {
+                            document.getElementById('login-success').classList.remove('show');
+                        }, 3000);
+                        
+                        
+                        loginFormElement.reset();
+                    }
+                });
+            }
+            
+            
+            const registrationForm = document.getElementById('registration-form');
+            if (registrationForm) {
+                registrationForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const firstName = document.getElementById('first-name');
+                    const lastName = document.getElementById('last-name');
+                    const email = document.getElementById('email');
+                    const phone = document.getElementById('phone');
+                    const newPassword = document.getElementById('new-password');
+                    const confirmPassword = document.getElementById('confirm-password');
+                    let isValid = true;
+                    
+                    
+                    document.querySelectorAll('.error-message').forEach(error => {
+                        error.style.display = 'none';
+                    });
+                    document.querySelectorAll('.form-group').forEach(group => {
+                        group.classList.remove('error');
+                    });
+                    
+                    
+                    if (!firstName.value.trim()) {
+                        document.getElementById('first-name-error').style.display = 'block';
+                        firstName.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    
+                    if (!lastName.value.trim()) {
+                        document.getElementById('last-name-error').style.display = 'block';
+                        lastName.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email.value)) {
+                        document.getElementById('email-error').style.display = 'block';
+                        email.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    
+                    const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+                    if (!phoneRegex.test(phone.value)) {
+                        document.getElementById('phone-error').style.display = 'block';
+                        phone.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    
+                    if (newPassword.value.length < 6) {
+                        document.getElementById('new-password-error').style.display = 'block';
+                        newPassword.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    
+                    if (newPassword.value !== confirmPassword.value) {
+                        document.getElementById('confirm-password-error').style.display = 'block';
+                        confirmPassword.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    if (isValid) {
+                        // Имитация успешной регистрации
+                        alert('Регистрация прошла успешно! Теперь вы можете войти в систему.');
+                        
+                        
+                        registerForm.style.display = 'none';
+                        loginForm.style.display = 'block';
+                        
+                        
+                        registrationForm.reset();
+                    }
+                });
+            }
+            
+            
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const contactName = document.getElementById('contact-name');
+                    const contactPhone = document.getElementById('contact-phone');
+                    const contactEmail = document.getElementById('contact-email');
+                    const contactSubject = document.getElementById('contact-subject');
+                    const contactMessage = document.getElementById('contact-message');
+                    let isValid = true;
+                    
+                    
+                    document.querySelectorAll('.error-message').forEach(error => {
+                        error.style.display = 'none';
+                    });
+                    document.querySelectorAll('.form-group').forEach(group => {
+                        group.classList.remove('error');
+                    });
+                    
+                    
+                    if (!contactName.value.trim()) {
+                        document.getElementById('contact-name-error').style.display = 'block';
+                        contactName.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    
+                    const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+                    if (!phoneRegex.test(contactPhone.value)) {
+                        document.getElementById('contact-phone-error').style.display = 'block';
+                        contactPhone.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(contactEmail.value)) {
+                        document.getElementById('contact-email-error').style.display = 'block';
+                        contactEmail.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    
+                    if (!contactSubject.value) {
+                        document.getElementById('contact-subject-error').style.display = 'block';
+                        contactSubject.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    
+                    if (!contactMessage.value.trim()) {
+                        document.getElementById('contact-message-error').style.display = 'block';
+                        contactMessage.parentElement.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    if (isValid) {
+                        
+                        document.getElementById('contact-success').classList.add('show');
+                        setTimeout(() => {
+                            document.getElementById('contact-success').classList.remove('show');
+                        }, 5000);
+                        
+                        
+                        contactForm.reset();
+                    }
+                });
+            }
+            
+            
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
